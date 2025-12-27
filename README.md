@@ -118,6 +118,12 @@ Open-AutoGLM-Studio/
         └── services/      # API 服务
 ```
 
+## 许可证
+
+本项目采用 MIT 许可证，详见 [LICENSE](LICENSE) 文件。
+
+**注意**：`backend/autoglm/` 目录下的代码来自智谱开源的 [Open-AutoGLM](https://github.com/zai-org/Open-AutoGLM.git)，该部分代码采用 Apache License 2.0 许可证，详见 [backend/autoglm/LICENSE](backend/autoglm/LICENSE) 文件。
+
 ## 注意事项
 
 - 本项目仅供学习和研究使用
