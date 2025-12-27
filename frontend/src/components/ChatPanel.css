@@ -1,0 +1,42 @@
+.chatpanel {
+  position: absolute;
+  height: 100%;
+  width: 70%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  z-index: 10;
+}
+.display-case{
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translate(-50%, -10%);
+  background-color: rgba(255, 255, 255, 0.5);
+  min-height: 90%;
+  min-width: 90%;
+  width: 80%;
+  z-index: 10;
+}
+.chat-input{
+  position: absolute;
+  top: 95%;
+  left: 50%;
+  transform: translate(-50%,-40%);
+  background-color: rgba(255, 255, 255, 0.5);
+  border: none;
+  padding: 5px;
+  width: 80%;
+}
+.send-button{
+  position: absolute;
+  top: 95%;
+  left: 92%;
+  transform: translate(-0%,-95%);
+  border: none;
+  background: transparent;
+  font-size: 20px;
+}
+.send-button:hover{
+  color: aqua;
+}
