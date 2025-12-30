@@ -43,16 +43,7 @@ cd ..
 
 ### 4. 创建环境配置文件
 
-在项目根目录创建 `.env` 文件，并填写必要的配置（不需要""包裹）：
-
-```
-# 模型配置
-OPENAI_API_KEY=your_api_key_here
-BASE_URL=your_model_base_url
-MODEL_NAME=your_model_name
-
-# 其他配置...
-```
+按照.env.example，在项目根目录创建 `.env` 文件，并填写必要的配置（不需要""包裹,只支持智谱+deepseek的api）
 
 ### 5. 启动服务
 
