@@ -4,35 +4,41 @@ import { useState,useEffect,useRef } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faPaperPlane } from '@fortawesome/free-solid-svg-icons';
 import sendMessage from '../services/messageApi.js';
-import removeInterrupt from '../services/interruptApi.js'
 
 const ChatPanel = ()=>{
     const formRef = useRef(null);
+    const [messages, setMessages] = useState([])
+    const [isStreaming, setIsStreaming] = useState(false)
     
     const handleSubmit = async (e) => {
         e.preventDefault();
         const formData = new FormData(formRef.current);
-        const message = formData.get('ai-chat');
+        const userMessage = formData.get('user-input');
         
-        if (!message || message.trim() === '') {
+        if (!userMessage || userMessage.trim() === '') {
             return;
         }
         
         try{
             formRef.current.reset();
-            const result = await sendMessage(message);
-            // 处理响应内容
-            if (result && result.content) {
-                // 显示AI响应内容
-                console.log("AI响应:", result.content);
+            setMessages(prev =>[...prev,{type:"user",content:userMessage}]);
+            setMessages(prev =>[...prev,{type:"ai",content:""}]);
+            setIsStreaming(true);
+            const result = sendMessage(userMessage)
+            let newAiResponse = "";
+            for await (const chunk of result){
+                newAiResponse += chunk
+                setMessages(prev=>{
+                    const newMessages = [...prev];
+                    if (newMessages[newMessages.length-1].type === "ai"){
+                        newMessages[newMessages.length - 1] = {
+                            ...newMessages[newMessages.length-1],
+                            content: newAiResponse
+                        };
+                    }
+                    return newMessages;
+                });
             }
-            
-            // 如果有中断信息，messageApi.js已经自动处理了
-            if (result && result.hasInterrupt) {
-                console.log("已检测并处理中断");
-            }
-            
-            return result;
         }catch(error){
             console.error("发送失败：",error);
         }
@@ -41,10 +47,18 @@ const ChatPanel = ()=>{
     return (
         <div className='chatpanel'>
             <div className='display-case'>
+                {messages.map((message,index)=>(
+                    <div
+                    key={index}
+                    className="message"
+                    >
+                        {message.content}
+                    </div>
+                ))}
             </div>
             <form ref={formRef} onSubmit={handleSubmit}>
                 <textarea
-                    name='ai-chat'
+                    name='user-input'
                     className='chat-input'
                     placeholder='请输入消息...'
                     rows={4}

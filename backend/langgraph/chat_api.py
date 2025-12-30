@@ -22,7 +22,6 @@ class ChatRequest(BaseModel):
     user_input: str
 
 
-# 发现必须使用带有中断的工具，才能将ai的“回应+工具调用”中的回应部分及时发送到前端，否则只有等到graph走完一个循环才会返回“回应+工具结果”。具体原因未知，可能源于langgraph特性
 @router.post("/message")
 async def chat_with_agent(request: ChatRequest):
     async def generate_response():
@@ -34,8 +33,6 @@ async def chat_with_agent(request: ChatRequest):
                 print(message_chunk.content, end="|", flush=True)
                 yield message_chunk.content
                 await asyncio.sleep(0)
-        # 获取工具中断（如有），然后直接解除中断
-        # 错误，不应该在这里处理工具状态，否则“回应”还是会等到执行完毕才会一并发送。具体原因未知。
         tool_interrupt = agent.get_state(config)
         if tool_interrupt.interrupts:
             interrupt_message = {

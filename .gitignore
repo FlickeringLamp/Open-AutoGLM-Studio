@@ -23,6 +23,7 @@ MANIFEST
 
 # user data
 other/
+develop_notes/
 # Virtual environments
 .env
 .venv
